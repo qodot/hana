@@ -143,6 +143,14 @@ skills_path = ".opencode/skills"
 skills_path_global = ".config/opencode/skills"
 instruction_path = "AGENTS.md"
 instruction_path_global = ".config/opencode/AGENTS.md"
+
+[target.gemini]
+skills = true
+instructions = true
+skills_path = ".agents/skills"
+skills_path_global = ".gemini/config/skills"
+instruction_path = "AGENTS.md"
+instruction_path_global = ".gemini/config/AGENTS.md"
 "#;
 
 pub const GLOBAL_CONFIG: &str = r#"# hana - AI coding agent global sync config
@@ -185,6 +193,14 @@ skills_path = ".opencode/skills"
 skills_path_global = ".config/opencode/skills"
 instruction_path = "AGENTS.md"
 instruction_path_global = ".config/opencode/AGENTS.md"
+
+[target.gemini]
+skills = true
+instructions = true
+skills_path = ".agents/skills"
+skills_path_global = ".gemini/config/skills"
+instruction_path = "AGENTS.md"
+instruction_path_global = ".gemini/config/AGENTS.md"
 "#;
 
 fn config_template(global: bool) -> &'static str {

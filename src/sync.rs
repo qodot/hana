@@ -468,6 +468,7 @@ mod tests {
         assert!(tmp.path().join(".codex/AGENTS.md").is_symlink());
         assert!(tmp.path().join(".config/opencode/AGENTS.md").is_symlink());
         assert!(tmp.path().join(".pi/agent/AGENTS.md").is_symlink());
+        assert!(tmp.path().join(".gemini/config/AGENTS.md").is_symlink());
     }
 
     #[test]

@@ -31,6 +31,7 @@ pub enum AgentName {
     Codex,
     Pi,
     Opencode,
+    Gemini,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -40,11 +41,12 @@ pub enum TargetFeature {
 }
 
 impl AgentName {
-    pub const ALL: [AgentName; 4] = [
+    pub const ALL: [AgentName; 5] = [
         AgentName::Claude,
         AgentName::Codex,
         AgentName::Pi,
         AgentName::Opencode,
+        AgentName::Gemini,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -53,6 +55,7 @@ impl AgentName {
             AgentName::Codex => "codex",
             AgentName::Pi => "pi",
             AgentName::Opencode => "opencode",
+            AgentName::Gemini => "gemini",
         }
     }
 
@@ -103,6 +106,7 @@ impl TargetConfig {
             AgentName::Codex => (".agents/skills", ".agents/skills"),
             AgentName::Pi => (".pi/skills", ".pi/agent/skills"),
             AgentName::Opencode => (".opencode/skills", ".config/opencode/skills"),
+            AgentName::Gemini => (".agents/skills", ".gemini/config/skills"),
         };
 
         let (instruction_path, instruction_path_global) = match agent {
@@ -110,6 +114,7 @@ impl TargetConfig {
             AgentName::Codex => ("AGENTS.md", ".codex/AGENTS.md"),
             AgentName::Pi => ("AGENTS.md", ".pi/agent/AGENTS.md"),
             AgentName::Opencode => ("AGENTS.md", ".config/opencode/AGENTS.md"),
+            AgentName::Gemini => ("AGENTS.md", ".gemini/config/AGENTS.md"),
         };
 
         Self {
@@ -340,7 +345,7 @@ mod tests {
     #[test]
     fn test_agent_enum_iter() {
         let names: Vec<&str> = Config::agent_names().map(|a| a.as_str()).collect();
-        assert_eq!(names, vec!["claude", "codex", "pi", "opencode"]);
+        assert_eq!(names, vec!["claude", "codex", "pi", "opencode", "gemini"]);
     }
 
     #[test]
@@ -348,7 +353,7 @@ mod tests {
         let config = Config::parse(crate::init::PROJECT_CONFIG).unwrap();
         assert_eq!(config.source.skills_path, ".agents/skills");
         assert_eq!(config.source.instruction_path, "AGENTS.md");
-        assert_eq!(config.targets.len(), 4);
+        assert_eq!(config.targets.len(), 5);
         assert_eq!(
             config.target_skills_path("pi", false).unwrap(),
             ".pi/skills"
@@ -356,6 +361,14 @@ mod tests {
         assert_eq!(
             config.target_skills_path("pi", true).unwrap(),
             ".pi/agent/skills"
+        );
+        assert_eq!(
+            config.target_skills_path("gemini", true).unwrap(),
+            ".gemini/config/skills"
+        );
+        assert_eq!(
+            config.target_instruction_path("gemini", true).unwrap(),
+            ".gemini/config/AGENTS.md"
         );
     }
 
@@ -397,6 +410,10 @@ skills = true
 instructions = true
 
 [target.opencode]
+skills = false
+instructions = false
+
+[target.gemini]
 skills = false
 instructions = false
 "#;
